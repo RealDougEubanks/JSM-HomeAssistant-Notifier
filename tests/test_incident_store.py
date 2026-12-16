@@ -226,19 +226,16 @@ async def test_fire_webhooks_on_sla_breach():
 
     ha.fire_webhook.assert_called_once_with(
         "sla_breach_hook",
-        pytest.approx(
-            {
-                "event": "SlaBreached",
-                "alert_id": "alert-001",
-                "message": "Server CPU High",
-                "priority": "P1",
-                "entity": "prod-server-01",
-                "description": "CPU usage above 90%",
-                "source": "",
-                "tags": [],
-            },
-            abs=0,
-        ),
+        {
+            "event": "SlaBreached",
+            "alert_id": "alert-001",
+            "message": "Server CPU High",
+            "priority": "P1",
+            "entity": "prod-server-01",
+            "description": "CPU usage above 90%",
+            "source": "",
+            "tags": [],
+        },
     )
 
 
