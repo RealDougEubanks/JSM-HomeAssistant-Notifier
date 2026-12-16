@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Removed pip from the runtime image. It bundled copies of urllib3, msgpack and
+  setuptools with four open high-severity advisories, and the service never
+  installs packages at runtime.
+- Pinned the actions in the CodeQL workflow to commit SHAs.
+
 ## [3.2.1] — 2026-09-09
 
 ### Fixed

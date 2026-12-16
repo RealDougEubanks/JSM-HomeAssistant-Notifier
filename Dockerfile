@@ -33,12 +33,15 @@ RUN groupadd -r appgroup && useradd -r -g appgroup -u 1000 appuser
 WORKDIR /app
 
 # Upgrade OS packages to patch any vulnerabilities in the base image
-# (e.g. zlib, libsystemd0), and upgrade pip so the runtime pip is current.
+# (e.g. zlib, libsystemd0), and remove pip.  The service never installs
+# packages at runtime, and pip carries its own copies of urllib3, msgpack and
+# setuptools, which scanners flag and no requirements.txt change can update.
 # Must run as root before the USER switch below.
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --upgrade pip
+    && pip uninstall -y --root-user-action=ignore pip \
+    && rm -rf /usr/local/lib/python3.12/ensurepip
 
 # Copy installed packages from the builder stage
 COPY --from=builder /install /usr/local
